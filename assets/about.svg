@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 226" width="1000" height="226" role="img" aria-label="How I work: practical tools, lean self-contained software, careful review, and open-source exploration.">
+<defs>
+  <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f0f9ff"/>
+    <stop offset="1" stop-color="#dcf4fb"/>
+  </linearGradient>
+  <clipPath id="abtcardclip"><polygon points="16,0 1000,0 1000,206 984,222 0,222 0,16"/></clipPath>
+</defs>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono","Courier New",monospace}</style>
+
+<polygon points="16,0 1000,0 1000,206 984,222 0,222 0,16" fill="url(#abg)"/>
+<g clip-path="url(#abtcardclip)"><path d="M0.0,200.1 L15.6,201.1 L31.2,201.9 L46.9,202.6 L62.5,203.1 L78.1,203.4 L93.8,203.5 L109.4,203.4 L125.0,203.1 L140.6,202.6 L156.2,201.9 L171.9,201.0 L187.5,200.1 L203.1,199.0 L218.8,198.0 L234.4,196.9 L250.0,195.9 L265.6,194.9 L281.2,194.1 L296.9,193.4 L312.5,192.9 L328.1,192.6 L343.8,192.5 L359.4,192.6 L375.0,192.9 L390.6,193.4 L406.2,194.1 L421.9,195.0 L437.5,195.9 L453.1,197.0 L468.8,198.0 L484.4,199.1 L500.0,200.1 L515.6,201.1 L531.2,201.9 L546.9,202.6 L562.5,203.1 L578.1,203.4 L593.8,203.5 L609.4,203.4 L625.0,203.1 L640.6,202.6 L656.2,201.9 L671.9,201.0 L687.5,200.1 L703.1,199.0 L718.8,198.0 L734.4,196.9 L750.0,195.9 L765.6,194.9 L781.2,194.1 L796.9,193.4 L812.5,192.9 L828.1,192.6 L843.8,192.5 L859.4,192.6 L875.0,192.9 L890.6,193.4 L906.2,194.1 L921.9,195.0 L937.5,195.9 L953.1,197.0 L968.8,198.0 L984.4,199.1 L1000.0,200.1 L1000.0,226.0 L0,226.0 Z" fill="#bae6fd" fill-opacity="0.28"/><path d="M0.0,210.8 L15.6,210.2 L31.2,209.4 L46.9,208.4 L62.5,207.3 L78.1,206.1 L93.8,205.0 L109.4,204.1 L125.0,203.4 L140.6,203.1 L156.2,203.0 L171.9,203.4 L187.5,204.0 L203.1,204.9 L218.8,206.0 L234.4,207.1 L250.0,208.3 L265.6,209.3 L281.2,210.2 L296.9,210.7 L312.5,211.0 L328.1,210.9 L343.8,210.5 L359.4,209.7 L375.0,208.8 L390.6,207.6 L406.2,206.5 L421.9,205.3 L437.5,204.4 L453.1,203.6 L468.8,203.1 L484.4,203.0 L500.0,203.2 L515.6,203.8 L531.2,204.6 L546.9,205.6 L562.5,206.7 L578.1,207.9 L593.8,209.0 L609.4,209.9 L625.0,210.6 L640.6,210.9 L656.2,211.0 L671.9,210.6 L687.5,210.0 L703.1,209.1 L718.8,208.0 L734.4,206.9 L750.0,205.7 L765.6,204.7 L781.2,203.8 L796.9,203.3 L812.5,203.0 L828.1,203.1 L843.8,203.5 L859.4,204.3 L875.0,205.2 L890.6,206.4 L906.2,207.5 L921.9,208.7 L937.5,209.6 L953.1,210.4 L968.8,210.9 L984.4,211.0 L1000.0,210.8 L1000.0,226.0 L0,226.0 Z" fill="#7dd3fc" fill-opacity="0.16"/></g>
+<polygon points="16,0 1000,0 1000,206 984,222 0,222 0,16" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-opacity="0.88">
+  <animate attributeName="stroke-opacity" values="0.60;0.98;0.60" dur="4.4s" repeatCount="indefinite"/>
+</polygon>
+
+<text x="28" y="40" font-size="14" letter-spacing="4" font-weight="700" fill="#0369a1">// HOW I WORK</text>
+<text x="972" y="40" text-anchor="end" font-size="10.5" letter-spacing="2" fill="#477294">PROTOCOLS: 04</text>
+<line x1="28" y1="56" x2="972" y2="56" stroke="#0ea5e9" stroke-opacity="0.32"/>
+
+<text x="28" y="96" font-size="12" font-weight="700" fill="#477294">01</text>
+<text x="64" y="96" font-size="15" xml:space="preserve"><tspan fill="#0369a1" font-weight="700">&gt; </tspan><tspan fill="#1e3a5f">I build </tspan><tspan fill="#082f49" font-weight="700">practical tools</tspan><tspan fill="#1e3a5f"> that turn repetitive workflows into fast, clean apps.</tspan></text>
+
+<text x="28" y="128" font-size="12" font-weight="700" fill="#477294">02</text>
+<text x="64" y="128" font-size="15" xml:space="preserve"><tspan fill="#0369a1" font-weight="700">&gt; </tspan><tspan fill="#1e3a5f">I prefer </tspan><tspan fill="#082f49" font-weight="700">lean, self-contained software</tspan><tspan fill="#1e3a5f"> — native speed, clear UI, zero bloat.</tspan></text>
+
+<text x="28" y="160" font-size="12" font-weight="700" fill="#477294">03</text>
+<text x="64" y="160" font-size="15" xml:space="preserve"><tspan fill="#0369a1" font-weight="700">&gt; </tspan><tspan fill="#1e3a5f">I </tspan><tspan fill="#082f49" font-weight="700">read, run and refine</tspan><tspan fill="#1e3a5f"> every detail before anything ships.</tspan></text>
+
+<text x="28" y="192" font-size="12" font-weight="700" fill="#477294">04</text>
+<text x="64" y="192" font-size="15" xml:space="preserve"><tspan fill="#0369a1" font-weight="700">&gt; </tspan><tspan fill="#1e3a5f">I enjoy </tspan><tspan fill="#082f49" font-weight="700">contributing to open source</tspan><tspan fill="#1e3a5f"> and exploring across systems &amp; web stacks.</tspan></text>
+
+<path d="M960 210h24" stroke="#0891b2" stroke-width="2" stroke-opacity="0.75"/>
+<path d="M14 26V14h12" fill="none" stroke="#0369a1" stroke-width="1.6" stroke-opacity="0.8"/>
+</svg>
