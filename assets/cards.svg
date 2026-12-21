@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 242" width="1000" height="242" role="img" aria-label="Identity: AeNzs. Focus and stack: Rust, TypeScript, Python, Tauri, Axum, React, desktop and automation tools.">
+<defs>
+  <linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f0f9ff"/>
+    <stop offset="1" stop-color="#dcf4fb"/>
+  </linearGradient>
+  <filter id="cglow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <clipPath id="idLcardclip"><polygon points="16,0 488,0 488,218 472,234 0,234 0,16"/></clipPath>
+  <clipPath id="idRcardclip"><polygon points="16,0 488,0 488,218 472,234 0,234 0,16"/></clipPath>
+</defs>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono","Courier New",monospace}</style>
+
+<!-- Left Card: Identity -->
+<g transform="translate(0 0)">
+  <polygon points="16,0 488,0 488,218 472,234 0,234 0,16" fill="url(#cbg)"/>
+  <g clip-path="url(#idLcardclip)"><path d="M0.0,212.1 L7.6,213.1 L15.2,213.9 L22.9,214.6 L30.5,215.1 L38.1,215.4 L45.8,215.5 L53.4,215.4 L61.0,215.1 L68.6,214.6 L76.2,213.9 L83.9,213.0 L91.5,212.1 L99.1,211.0 L106.8,210.0 L114.4,208.9 L122.0,207.9 L129.6,206.9 L137.2,206.1 L144.9,205.4 L152.5,204.9 L160.1,204.6 L167.8,204.5 L175.4,204.6 L183.0,204.9 L190.6,205.4 L198.2,206.1 L205.9,207.0 L213.5,207.9 L221.1,209.0 L228.8,210.0 L236.4,211.1 L244.0,212.1 L251.6,213.1 L259.2,213.9 L266.9,214.6 L274.5,215.1 L282.1,215.4 L289.8,215.5 L297.4,215.4 L305.0,215.1 L312.6,214.6 L320.2,213.9 L327.9,213.0 L335.5,212.1 L343.1,211.0 L350.8,210.0 L358.4,208.9 L366.0,207.9 L373.6,206.9 L381.2,206.1 L388.9,205.4 L396.5,204.9 L404.1,204.6 L411.8,204.5 L419.4,204.6 L427.0,204.9 L434.6,205.4 L442.2,206.1 L449.9,207.0 L457.5,207.9 L465.1,209.0 L472.8,210.0 L480.4,211.1 L488.0,212.1 L488.0,238.0 L0,238.0 Z" fill="#bae6fd" fill-opacity="0.30"/><path d="M0.0,222.8 L7.6,222.2 L15.2,221.4 L22.9,220.4 L30.5,219.3 L38.1,218.1 L45.8,217.0 L53.4,216.1 L61.0,215.4 L68.6,215.1 L76.2,215.0 L83.9,215.4 L91.5,216.0 L99.1,216.9 L106.8,218.0 L114.4,219.1 L122.0,220.3 L129.6,221.3 L137.2,222.2 L144.9,222.7 L152.5,223.0 L160.1,222.9 L167.8,222.5 L175.4,221.7 L183.0,220.8 L190.6,219.6 L198.2,218.5 L205.9,217.3 L213.5,216.4 L221.1,215.6 L228.8,215.1 L236.4,215.0 L244.0,215.2 L251.6,215.8 L259.2,216.6 L266.9,217.6 L274.5,218.7 L282.1,219.9 L289.8,221.0 L297.4,221.9 L305.0,222.6 L312.6,222.9 L320.2,223.0 L327.9,222.6 L335.5,222.0 L343.1,221.1 L350.8,220.0 L358.4,218.9 L366.0,217.7 L373.6,216.7 L381.2,215.8 L388.9,215.3 L396.5,215.0 L404.1,215.1 L411.8,215.5 L419.4,216.3 L427.0,217.2 L434.6,218.4 L442.2,219.5 L449.9,220.7 L457.5,221.6 L465.1,222.4 L472.8,222.9 L480.4,223.0 L488.0,222.8 L488.0,238.0 L0,238.0 Z" fill="#7dd3fc" fill-opacity="0.18"/></g>
+  <polygon points="16,0 488,0 488,218 472,234 0,234 0,16" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-opacity="0.88">
+    <animate attributeName="stroke-opacity" values="0.60;0.98;0.60" dur="4.2s" repeatCount="indefinite"/>
+  </polygon>
+  <text x="28" y="40" font-size="14" letter-spacing="4" font-weight="700" fill="#0369a1">// IDENTITY</text>
+  <text x="460" y="40" text-anchor="end" font-size="10.5" letter-spacing="2" fill="#477294">ID:AENZS</text>
+  <line x1="28" y1="56" x2="460" y2="56" stroke="#0ea5e9" stroke-opacity="0.32"/>
+
+  <text x="28" y="92" font-size="14.5" fill="#477294">handle</text>
+  <text x="166" y="92" font-size="14.5" font-weight="700" fill="#082f49">AeNzs</text>
+  <text x="28" y="124" font-size="14.5" fill="#477294">role</text>
+  <text x="166" y="124" font-size="14.5" font-weight="700" fill="#1e3a5f">Software Developer</text>
+  <text x="28" y="156" font-size="14.5" fill="#477294">craft</text>
+  <text x="166" y="156" font-size="14.5" font-weight="700" fill="#0891b2">Desktop &amp; Automation</text>
+  <text x="28" y="188" font-size="14.5" fill="#477294">vibe</text>
+  <text x="166" y="188" font-size="14.5" font-weight="700" fill="#1e3a5f">calm seas · clear skies</text>
+  <text x="28" y="216" font-size="12" fill="#477294">since</text>
+  <text x="166" y="216" font-size="12" font-weight="700" fill="#0369a1">2025 · github</text>
+
+  <path d="M448 222h24" stroke="#0891b2" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M14 26V14h12" fill="none" stroke="#0369a1" stroke-width="1.6" stroke-opacity="0.8"/>
+</g>
+
+<!-- Right Card: Focus & Stack -->
+<g transform="translate(512 0)">
+  <polygon points="16,0 488,0 488,218 472,234 0,234 0,16" fill="url(#cbg)"/>
+  <g clip-path="url(#idRcardclip)"><path d="M0.0,212.1 L7.6,213.1 L15.2,213.9 L22.9,214.6 L30.5,215.1 L38.1,215.4 L45.8,215.5 L53.4,215.4 L61.0,215.1 L68.6,214.6 L76.2,213.9 L83.9,213.0 L91.5,212.1 L99.1,211.0 L106.8,210.0 L114.4,208.9 L122.0,207.9 L129.6,206.9 L137.2,206.1 L144.9,205.4 L152.5,204.9 L160.1,204.6 L167.8,204.5 L175.4,204.6 L183.0,204.9 L190.6,205.4 L198.2,206.1 L205.9,207.0 L213.5,207.9 L221.1,209.0 L228.8,210.0 L236.4,211.1 L244.0,212.1 L251.6,213.1 L259.2,213.9 L266.9,214.6 L274.5,215.1 L282.1,215.4 L289.8,215.5 L297.4,215.4 L305.0,215.1 L312.6,214.6 L320.2,213.9 L327.9,213.0 L335.5,212.1 L343.1,211.0 L350.8,210.0 L358.4,208.9 L366.0,207.9 L373.6,206.9 L381.2,206.1 L388.9,205.4 L396.5,204.9 L404.1,204.6 L411.8,204.5 L419.4,204.6 L427.0,204.9 L434.6,205.4 L442.2,206.1 L449.9,207.0 L457.5,207.9 L465.1,209.0 L472.8,210.0 L480.4,211.1 L488.0,212.1 L488.0,238.0 L0,238.0 Z" fill="#bae6fd" fill-opacity="0.30"/><path d="M0.0,222.8 L7.6,222.2 L15.2,221.4 L22.9,220.4 L30.5,219.3 L38.1,218.1 L45.8,217.0 L53.4,216.1 L61.0,215.4 L68.6,215.1 L76.2,215.0 L83.9,215.4 L91.5,216.0 L99.1,216.9 L106.8,218.0 L114.4,219.1 L122.0,220.3 L129.6,221.3 L137.2,222.2 L144.9,222.7 L152.5,223.0 L160.1,222.9 L167.8,222.5 L175.4,221.7 L183.0,220.8 L190.6,219.6 L198.2,218.5 L205.9,217.3 L213.5,216.4 L221.1,215.6 L228.8,215.1 L236.4,215.0 L244.0,215.2 L251.6,215.8 L259.2,216.6 L266.9,217.6 L274.5,218.7 L282.1,219.9 L289.8,221.0 L297.4,221.9 L305.0,222.6 L312.6,222.9 L320.2,223.0 L327.9,222.6 L335.5,222.0 L343.1,221.1 L350.8,220.0 L358.4,218.9 L366.0,217.7 L373.6,216.7 L381.2,215.8 L388.9,215.3 L396.5,215.0 L404.1,215.1 L411.8,215.5 L419.4,216.3 L427.0,217.2 L434.6,218.4 L442.2,219.5 L449.9,220.7 L457.5,221.6 L465.1,222.4 L472.8,222.9 L480.4,223.0 L488.0,222.8 L488.0,238.0 L0,238.0 Z" fill="#7dd3fc" fill-opacity="0.18"/></g>
+  <polygon points="16,0 488,0 488,218 472,234 0,234 0,16" fill="none" stroke="#0ea5e9" stroke-width="1.5" stroke-opacity="0.88">
+    <animate attributeName="stroke-opacity" values="0.60;0.98;0.60" dur="4.2s" begin="1.2s" repeatCount="indefinite"/>
+  </polygon>
+  <text x="28" y="40" font-size="14" letter-spacing="4" font-weight="700" fill="#0369a1">// FOCUS &amp; STACK</text>
+  <text x="460" y="40" text-anchor="end" font-size="10.5" letter-spacing="2" fill="#477294">STACK:CORE</text>
+  <line x1="28" y1="56" x2="460" y2="56" stroke="#0ea5e9" stroke-opacity="0.32"/>
+
+  <text x="28" y="92" font-size="14.5" fill="#477294">status</text>
+  <circle cx="172" cy="87" r="4.6" fill="#0ea5e9" filter="url(#cglow)">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="186" y="92" font-size="14.5" font-weight="800" fill="#0369a1">BUILDING</text>
+
+  <text x="28" y="124" font-size="14.5" fill="#477294">languages</text>
+  <text x="166" y="124" font-size="13.5" font-weight="700" fill="#082f49">Rust · TypeScript · Python</text>
+
+  <text x="28" y="156" font-size="14.5" fill="#477294">tooling</text>
+  <text x="166" y="156" font-size="14" font-weight="700" fill="#1e3a5f">Tauri · Axum · React</text>
+
+  <text x="28" y="188" font-size="14.5" fill="#477294">domain</text>
+  <rect x="164" y="170" width="228" height="25" rx="5" fill="#0ea5e9" fill-opacity="0.14" stroke="#0ea5e9" stroke-opacity="0.65"/>
+  <text x="278" y="187" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="0.8" fill="#082f49">DESKTOP &amp; AUTOMATION</text>
+
+  <text x="28" y="216" font-size="12" fill="#477294">oss</text>
+  <text x="166" y="216" font-size="12" font-weight="700" fill="#0891b2">open-source contributor</text>
+
+  <path d="M448 222h24" stroke="#0891b2" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M14 26V14h12" fill="none" stroke="#0369a1" stroke-width="1.6" stroke-opacity="0.8"/>
+</g>
+</svg>
