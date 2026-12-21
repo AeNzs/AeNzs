@@ -71,7 +71,7 @@
     <text x="20" y="239" fill="#7dd3fc">uptime</text>
     <text x="112" y="239" fill="#2dd4bf" font-weight="700">since 2025</text>
     <text x="20" y="263" fill="#7dd3fc">contribs</text>
-    <text x="112" y="263" fill="#fde047" font-weight="700">42 (1y)</text>
+    <text x="112" y="263" fill="#fde047" font-weight="700">44 (1y)</text>
     <text x="20" y="287" fill="#7dd3fc">core</text>
     <text x="112" y="287" fill="#e0f2fe">TS · Rust · Py</text>
   </g>
