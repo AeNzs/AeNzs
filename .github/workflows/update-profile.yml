@@ -28,6 +28,8 @@ jobs:
           t = json.load(open("theme.json", encoding="utf-8"))
           print(f"snake_color={t['snake_color']}")
           print(f"snake_dots={t['snake_dots']}")
+          print(f"snake_color_dark={t['snake_color_dark']}")
+          print(f"snake_dots_dark={t['snake_dots_dark']}")
           PY
 
       - name: Generate contribution snake
@@ -36,6 +38,7 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             assets/snake.svg?color_snake=${{ steps.theme.outputs.snake_color }}&color_dots=${{ steps.theme.outputs.snake_dots }}
+            assets/snake-dark.svg?color_snake=${{ steps.theme.outputs.snake_color_dark }}&color_dots=${{ steps.theme.outputs.snake_dots_dark }}
 
       - name: Update sky & sea profile SVGs
         env:

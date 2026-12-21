@@ -15,7 +15,8 @@ With --all, also writes:
   - assets/footer.svg      (horizon sunset-free daylight sky + ocean wave footer)
 
 With --init-snake, writes:
-  - assets/snake.svg       (initial animated contribution snake using real 52w calendar)
+  - assets/snake.svg       (light-mode animated contribution-eating snake)
+  - assets/snake-dark.svg  (dark-mode animated contribution-eating snake)
 
 Privacy guarantee:
   When GH_STATS_TOKEN is supplied with private repo access, private repos are
@@ -36,6 +37,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -1657,23 +1659,27 @@ def render_footer_svg(theme: dict[str, str]) -> str:
 </svg>'''
 
 
-def render_initial_snake_svg(stats: dict[str, Any], theme: dict[str, str]) -> str:
-    """Render an initial animated contribution snake over the user's real 52-week calendar.
+def render_snake_svg(stats: dict[str, Any], theme: dict[str, str], dark: bool = False) -> str:
+    """Render a Platane/snk-compatible connected contribution-eating snake SVG.
 
-    GitHub Actions later refreshes assets/snake.svg via Platane/snk/svg-only@v3.
+    Uses transparent background, exact Platane/snk viewBox and connected 4-segment
+    body geometry, BFS pathfinding that eats active cells lowest-level first,
+    CSS keyframes for cell disappearance, and the bottom eaten-contribution bar.
     """
-    dots = [d.strip() for d in theme["snake_dots"].split(",")]
+    dots_key = "snake_dots_dark" if dark else "snake_dots"
+    color_key = "snake_color_dark" if dark else "snake_color"
+    dots_raw = theme.get(dots_key) or theme["snake_dots"]
+    dots = [d.strip() for d in dots_raw.split(",")]
     while len(dots) < 5:
         dots.append(dots[-1])
-    snake_col = theme["snake_color"]
+    snake_col = theme.get(color_key) or theme["snake_color"]
+    cell_border = "#ffffff0a" if dark else "#1b1f230a"
 
-    weeks = stats.get("calendar_weeks") or []
+    weeks = (stats.get("calendar_weeks") or [])[-53:]
     if not weeks:
-        weeks = [{"contributionDays": [{"contributionCount": 0, "weekday": r} for r in range(7)]} for _ in range(52)]
-    weeks = weeks[-53:]
+        weeks = [{"contributionDays": [{"contributionCount": 0, "weekday": r} for r in range(7)]} for _ in range(53)]
     num_cols = len(weeks)
     pitch = 16
-    size = 12
 
     max_cnt = max(
         (int(d.get("contributionCount") or 0) for w in weeks for d in w.get("contributionDays") or []),
@@ -1692,91 +1698,216 @@ def render_initial_snake_svg(stats: dict[str, Any], theme: dict[str, str]) -> st
             return 3
         return 4
 
-    rects = []
+    cell_levels: dict[tuple[int, int], int] = {}
+    grid_order: list[tuple[int, int]] = []
     for col, w in enumerate(weeks):
         for d in w.get("contributionDays") or []:
             row = int(d.get("weekday") or 0)
             c = int(d.get("contributionCount") or 0)
-            lvl = level(c)
-            fill = dots[lvl]
-            x = col * pitch
-            y = row * pitch
-            rects.append(
-                f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="2.5" ry="2.5" '
-                f'fill="{fill}" stroke="#082f49" stroke-opacity="0.08" stroke-width="1"/>'
+            pos = (col, row)
+            cell_levels[pos] = level(c)
+            grid_order.append(pos)
+
+    remaining: dict[tuple[int, int], int] = {p: lv for p, lv in cell_levels.items() if lv > 0}
+
+    min_col, max_col = -1, max(num_cols, 5)
+    min_row, max_row = -1, 7
+    dirs = ((0, 1), (1, 0), (-1, 0), (0, -1))
+
+    def bfs_path(
+        start: tuple[int, int],
+        targets: set[tuple[int, int]],
+        blocked_first: set[tuple[int, int]],
+        blocked_all: set[tuple[int, int]] | None = None,
+    ) -> list[tuple[int, int]] | None:
+        if start in targets:
+            return []
+        ba = blocked_all or set()
+        q: deque[tuple[int, int]] = deque([start])
+        parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
+        while q:
+            cur = q.popleft()
+            cx, cy = cur
+            is_start = cur == start
+            for dx, dy in dirs:
+                nx, ny = cx + dx, cy + dy
+                if not (min_col <= nx <= max_col and min_row <= ny <= max_row):
+                    continue
+                nxt = (nx, ny)
+                if nxt in parent or nxt in ba:
+                    continue
+                if is_start and nxt in blocked_first:
+                    continue
+                parent[nxt] = cur
+                if nxt in targets:
+                    path: list[tuple[int, int]] = []
+                    node: tuple[int, int] | None = nxt
+                    while node is not None and node != start:
+                        path.append(node)
+                        node = parent[node]
+                    path.reverse()
+                    return path
+                q.append(nxt)
+        return None
+
+    def step_along(path: list[tuple[int, int]]) -> None:
+        nonlocal snake
+        for nxt in path:
+            snake = [nxt, snake[0], snake[1], snake[2]]
+            history.append(list(snake))
+            if nxt in remaining:
+                lv = remaining.pop(nxt)
+                eaten_events.append((len(history) - 1, nxt, lv))
+
+    # Start pose: 4 contiguous horizontal cells in the top staging lane (row -1)
+    start_pose = [(0, -1), (1, -1), (2, -1), (3, -1)]
+    snake = list(start_pose)
+    history: list[list[tuple[int, int]]] = [list(snake)]
+    eaten_events: list[tuple[int, tuple[int, int], int]] = []
+
+    if remaining:
+        while remaining:
+            min_lv = min(remaining.values())
+            pref_targets = {p for p, lv in remaining.items() if lv == min_lv}
+            all_targets = set(remaining.keys())
+            path = (
+                bfs_path(snake[0], pref_targets, {snake[1], snake[2]})
+                or bfs_path(snake[0], all_targets, {snake[1], snake[2]})
+                or bfs_path(snake[0], all_targets, {snake[1]})
+                or bfs_path(snake[0], all_targets, set())
             )
+            if not path:
+                break
+            step_along(path)
+    else:
+        # Empty calendar fallback: brief scenic lap across the middle row
+        lap_x = min(max(num_cols - 1, 8), 51)
+        for goal in ((0, 3), (lap_x, 3), (lap_x, 1)):
+            path = bfs_path(snake[0], {goal}, {snake[1], snake[2]}) or bfs_path(snake[0], {goal}, set())
+            if path:
+                step_along(path)
 
-    # Smooth serpentine boustrophedon path across all rows & columns
-    waypts: list[tuple[int, int]] = []
-    for row in range(7):
-        if row % 2 == 0:
-            waypts.append((0, row * pitch))
-            waypts.append(((num_cols - 1) * pitch, row * pitch))
-        else:
-            waypts.append(((num_cols - 1) * pitch, row * pitch))
-            waypts.append((0, row * pitch))
-    # Return to start smoothly along left edge
-    waypts.append((0, 0))
+    # Seamless loop return to (4, -1) -> (3, -1) -> (2, -1) -> (1, -1) -> (0, -1)
+    entry_lane = set(start_pose)
+    ret_path = (
+        bfs_path(snake[0], {(4, -1)}, {snake[1], snake[2]}, blocked_all=entry_lane)
+        or bfs_path(snake[0], {(4, -1)}, {snake[1]}, blocked_all=entry_lane)
+        or bfs_path(snake[0], {(4, -1)}, set(), blocked_all=entry_lane)
+        or bfs_path(snake[0], {(4, -1)}, set())
+    )
+    if ret_path:
+        step_along(ret_path)
+    step_along([(3, -1), (2, -1), (1, -1), (0, -1)])
 
-    # Build proportional keyTimes so snake glides at constant speed
-    dists = [0.0]
-    total_d = 0.0
-    for i in range(1, len(waypts)):
-        dx = waypts[i][0] - waypts[i - 1][0]
-        dy = waypts[i][1] - waypts[i - 1][1]
-        total_d += math.hypot(dx, dy)
-        dists.append(total_d)
-    total_d = total_d or 1.0
-    kt_str = ";".join(f"{d / total_d:.4f}" for d in dists)
-    path_vals = ";".join(f"{x},{y}" for x, y in waypts)
+    num_steps = len(history) - 1
+    if num_steps <= 0:
+        num_steps = 1
+    dur_ms = max(12000, num_steps * 100)
 
-    dur_s = 28.0
-    seg_specs = [
-        (0.0, 1.0, snake_col, 13, 3.5),
-        (-0.35, 0.85, "#fbbf24", 11.5, 3.2),
-        (-0.68, 0.65, "#fcd34d", 10, 3.0),
-        (-0.98, 0.42, "#fde68a", 8.5, 2.8),
+    css_parts: list[str] = [
+        f":root{{--cb:{cell_border};--cs:{snake_col};--ce:{dots[0]};--c0:{dots[0]};--c1:{dots[1]};--c2:{dots[2]};--c3:{dots[3]};--c4:{dots[4]}}}",
+        f".c{{shape-rendering:geometricPrecision;fill:var(--ce);stroke-width:1px;stroke:var(--cb);animation:none {dur_ms}ms linear infinite;width:12px;height:12px}}",
     ]
-    snake_segs = []
-    for beg, op, col, sz, rad in seg_specs:
-        off = (size - sz) / 2.0
-        snake_segs.append(
-            f'<rect x="{off:.1f}" y="{off:.1f}" width="{sz}" height="{sz}" rx="{rad}" ry="{rad}" fill="{col}" fill-opacity="{op}">'
-            f'<animateTransform attributeName="transform" type="translate" '
-            f'values="{path_vals}" keyTimes="{kt_str}" dur="{dur_s:.1f}s" begin="{beg:.2f}s" repeatCount="indefinite"/>'
-            f'</rect>'
+
+    # Eaten cell CSS rules & keyframes
+    eaten_class_by_pos: dict[tuple[int, int], str] = {}
+    for idx, (step_t, pos, lv) in enumerate(eaten_events):
+        cname = f"c{idx}"
+        eaten_class_by_pos[pos] = cname
+        p = (step_t / num_steps) * 100.0
+        p2 = min(99.98, p + 0.02)
+        css_parts.append(
+            f"@keyframes {cname}{{0%,{p:.2f}%{{fill:var(--c{lv})}}{p2:.2f}%,100%{{fill:var(--ce)}}}}"
+            f".c.{cname}{{fill:var(--c{lv});animation-name:{cname}}}"
         )
 
-    # Center horizontally inside Platane/snk standard viewBox (-16 -32 880 192)
-    grid_w = num_cols * pitch - 4
-    offset_x = (880 - grid_w) / 2 - 16
-    offset_y = (112 - 7 * pitch + 4) / 2 + 8
+    # Bottom eaten-contribution progress bar (.u)
+    css_parts.append(f".u{{transform-origin:0 0;transform:scale(0,1);animation:none {dur_ms}ms linear infinite}}")
+    u_rects: list[str] = []
+    if eaten_events:
+        runs: list[tuple[int, list[int]]] = []
+        for step_t, _pos, lv in eaten_events:
+            if runs and runs[-1][0] == lv:
+                runs[-1][1].append(step_t)
+            else:
+                runs.append((lv, [step_t]))
+        total_bar_w = 848.0
+        unit_w = total_bar_w / len(eaten_events)
+        cur_x = 0.0
+        for j, (lv, steps_list) in enumerate(runs):
+            run_len = len(steps_list)
+            raw_w = run_len * unit_w
+            rect_w = raw_w + (0.6 if j < len(runs) - 1 else 0.0)
+            frames: list[str] = []
+            first_p = (steps_list[0] / num_steps) * 100.0
+            frames.append(f"0%,{first_p:.2f}%{{transform:scale(0.000,1)}}")
+            for m, st in enumerate(steps_list):
+                p_next = min(99.98, (st / num_steps) * 100.0 + 0.02)
+                scale = (m + 1) / run_len
+                if m + 1 < run_len:
+                    p_end = (steps_list[m + 1] / num_steps) * 100.0
+                    if p_end <= p_next:
+                        frames.append(f"{p_next:.2f}%{{transform:scale({scale:.3f},1)}}")
+                    else:
+                        frames.append(f"{p_next:.2f}%,{p_end:.2f}%{{transform:scale({scale:.3f},1)}}")
+                else:
+                    frames.append(f"{p_next:.2f}%,100%{{transform:scale(1.000,1)}}")
+            css_parts.append(
+                f"@keyframes u{j}{{{''.join(frames)}}}"
+                f".u.u{j}{{fill:var(--c{lv});animation-name:u{j};transform-origin:{cur_x:.1f}px 0}}"
+            )
+            u_rects.append(f'<rect class="u u{j}" height="12" width="{rect_w:.1f}" x="{cur_x:.1f}" y="144"/>')
+            cur_x += raw_w
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -32 880 192" width="880" height="192" role="img" aria-label="contribution snake">
-<defs>
-  <linearGradient id="skBg" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0" stop-color="#f0f9ff" stop-opacity="0.90"/>
-    <stop offset="1" stop-color="#dcf4fb" stop-opacity="0.90"/>
-  </linearGradient>
-</defs>
-<style>text{{font-family:{FONT_STACK}}}</style>
-<rect x="-12" y="-20" width="872" height="168" rx="10" fill="url(#skBg)" stroke="{theme['border']}" stroke-opacity="0.55" stroke-width="1.2"/>
-<text x="6" y="-2" font-size="9.5" letter-spacing="2" font-weight="700" fill="{theme['muted']}">// CONTRIBUTION TIDE</text>
-<text x="842" y="-2" text-anchor="end" font-size="9.5" letter-spacing="1.5" font-weight="700" fill="{theme['accent2']}">52W · {stats['total_contribs']} CONTRIBS</text>
-<g transform="translate({offset_x:.1f} {offset_y:.1f})">
-  {''.join(rects)}
-  {''.join(reversed(snake_segs))}
-</g>
-<g transform="translate(720 132)" font-size="9" fill="{theme['muted']}">
-  <text x="-30" y="9">Less</text>
-  <rect x="0" y="0" width="10" height="10" rx="2" fill="{dots[0]}" stroke="#082f49" stroke-opacity="0.1"/>
-  <rect x="14" y="0" width="10" height="10" rx="2" fill="{dots[1]}"/>
-  <rect x="28" y="0" width="10" height="10" rx="2" fill="{dots[2]}"/>
-  <rect x="42" y="0" width="10" height="10" rx="2" fill="{dots[3]}"/>
-  <rect x="56" y="0" width="10" height="10" rx="2" fill="{dots[4]}"/>
-  <text x="72" y="9">More</text>
-</g>
-</svg>'''
+    # Connected 4-segment snake CSS keyframes matching Platane/snk geometry
+    css_parts.append(f".s{{shape-rendering:geometricPrecision;fill:var(--cs);animation:none linear {dur_ms}ms infinite}}")
+    for k in range(4):
+        pts = [history[t][k] for t in range(num_steps + 1)]
+        x0, y0 = pts[0][0] * pitch, pts[0][1] * pitch
+        frames_s: list[str] = [f"0%,100%{{transform:translate({x0}px,{y0}px)}}"]
+        last_pct = "0.00"
+        for t in range(1, num_steps):
+            d1 = (pts[t][0] - pts[t - 1][0], pts[t][1] - pts[t - 1][1])
+            d2 = (pts[t + 1][0] - pts[t][0], pts[t + 1][1] - pts[t][1])
+            if d1 != d2:
+                pct = f"{(t / num_steps) * 100.0:.2f}"
+                if pct != last_pct and pct != "100.00":
+                    tx, ty = pts[t][0] * pitch, pts[t][1] * pitch
+                    frames_s.append(f"{pct}%{{transform:translate({tx}px,{ty}px)}}")
+                    last_pct = pct
+        css_parts.append(
+            f"@keyframes s{k}{{{''.join(frames_s)}}}"
+            f".s.s{k}{{transform:translate({x0}px,{y0}px);animation-name:s{k}}}"
+        )
+
+    cell_rects = []
+    for pos in grid_order:
+        col, row = pos
+        x = col * pitch + 2
+        y = row * pitch + 2
+        cls = eaten_class_by_pos.get(pos)
+        if cls:
+            cell_rects.append(f'<rect class="c {cls}" x="{x}" y="{y}" rx="2" ry="2"/>')
+        else:
+            cell_rects.append(f'<rect class="c" x="{x}" y="{y}" rx="2" ry="2"/>')
+
+    # Render tail-to-head so the larger head sits cleanly on top during tight turns
+    snake_rects = (
+        '<rect class="s s3" x="3.0" y="3.0" width="9.9" height="9.9" rx="3.3" ry="3.3"/>'
+        '<rect class="s s2" x="2.6" y="2.6" width="10.8" height="10.8" rx="3.6" ry="3.6"/>'
+        '<rect class="s s1" x="1.8" y="1.8" width="12.3" height="12.3" rx="4.1" ry="4.1"/>'
+        '<rect class="s s0" x="0.8" y="0.8" width="14.4" height="14.4" rx="4.5" ry="4.5"/>'
+    )
+
+    return (
+        f'<svg viewBox="-16 -32 880 192" width="880" height="192" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="contribution snake">'
+        f'<desc>Generated in Platane/snk format from GitHub contributions</desc>'
+        f'<style>{"".join(css_parts)}</style>'
+        f'{"".join(cell_rects)}'
+        f'{"".join(u_rects)}'
+        f'{snake_rects}'
+        f'</svg>'
+    )
 
 
 def write_svgs(
@@ -1802,13 +1933,14 @@ def write_svgs(
     (assets_dir / "telemetry.svg").write_text(render_telemetry_svg(stats, theme), encoding="utf-8")
     (assets_dir / "oss.svg").write_text(render_oss_svg(stats, theme), encoding="utf-8")
     if init_snake:
-        (assets_dir / "snake.svg").write_text(render_initial_snake_svg(stats, theme), encoding="utf-8")
+        (assets_dir / "snake.svg").write_text(render_snake_svg(stats, theme, dark=False), encoding="utf-8")
+        (assets_dir / "snake-dark.svg").write_text(render_snake_svg(stats, theme, dark=True), encoding="utf-8")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate sky & sea GitHub profile SVGs.")
     parser.add_argument("--all", action="store_true", help="Also regenerate static/themed SVGs.")
-    parser.add_argument("--init-snake", action="store_true", help="Generate initial animated snake.svg from real contribution calendar.")
+    parser.add_argument("--init-snake", action="store_true", help="Generate animated snake.svg and snake-dark.svg from real contribution calendar.")
     args = parser.parse_args()
 
     root = Path(os.environ.get("PROFILE_ROOT", Path(__file__).resolve().parent.parent))

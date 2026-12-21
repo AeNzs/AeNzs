@@ -18,7 +18,11 @@
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
-<img src="assets/snake.svg" width="100%" alt="contribution snake" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/snake.svg" />
+  <img src="assets/snake.svg" width="100%" alt="contribution snake" />
+</picture>
 
 <br><br>
 
